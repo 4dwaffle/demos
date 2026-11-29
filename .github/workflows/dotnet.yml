@@ -3,7 +3,8 @@ name: Build and test
 on:
   push:
     branches:
-      - master
+      - main
+  pull_request:
 
 permissions:
   contents: read
@@ -11,14 +12,21 @@ permissions:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        solution:
+          - AmbientUnitOfWork/AmbientUnitOfWork.slnx
+          - EfNextValue/EfNextValue.slnx
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
       - name: Restore
-        run: dotnet restore AmbientUnitOfWork/AmbientUnitOfWork.slnx
+        run: dotnet restore ${{ matrix.solution }}
       - name: Build
-        run: dotnet build AmbientUnitOfWork/AmbientUnitOfWork.slnx --configuration Release --no-restore
+        run: dotnet build ${{ matrix.solution }} --configuration Release --no-restore
       - name: Integration tests
-        run: dotnet test AmbientUnitOfWork/AmbientUnitOfWork.slnx --configuration Release --no-build
+        run: dotnet test ${{ matrix.solution }} --configuration Release --no-build
