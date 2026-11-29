@@ -1,7 +1,5 @@
 # EF Core manual SQL Server sequence value
 
-[![Test](https://github.com/4dwaffle/EfNextValue/actions/workflows/test.yml/badge.svg)](https://github.com/4dwaffle/EfNextValue/actions/workflows/test.yml)
-
 Minimal integration test showing how to obtain a SQL Server sequence value with
 EF Core 10 before inserting an entity. The test starts a real SQL Server 2025
 container with Testcontainers, creates the sequence, reads its next value,
@@ -26,7 +24,7 @@ Prerequisites:
 - .NET 10 SDK
 - Docker
 
-Run the example:
+Run the example from this folder:
 
 ```powershell
 dotnet test EfNextValue.slnx
